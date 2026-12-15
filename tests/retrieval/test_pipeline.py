@@ -7,7 +7,6 @@ from legal_rag.retrieval.reranker import (
     RerankerRetriever,
     contextual_passage,
     rank_candidates,
-    union_candidates,
 )
 
 

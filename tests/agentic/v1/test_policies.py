@@ -39,12 +39,18 @@ class PolicyTests(unittest.TestCase):
     def test_final_status_exhaustive_truth_table_matches_legacy_chain(self) -> None:
         for values in itertools.product((False, True), repeat=5):
             citation, coverage, complete, expanded, declares = values
-            if not citation: expected = "citation_check_failed"
-            elif not coverage and not complete: expected = "insufficient_evidence"
-            elif not complete: expected = "incomplete_answer"
-            elif not coverage and not expanded: expected = "insufficient_evidence"
-            elif declares and not coverage: expected = "insufficient_evidence"
-            else: expected = "success"
+            if not citation:
+                expected = "citation_check_failed"
+            elif not coverage and not complete:
+                expected = "insufficient_evidence"
+            elif not complete:
+                expected = "incomplete_answer"
+            elif not coverage and not expanded:
+                expected = "insufficient_evidence"
+            elif declares and not coverage:
+                expected = "insufficient_evidence"
+            else:
+                expected = "success"
             self.assertEqual(determine_final_status(
                 citation_valid=citation, coverage_sufficient=coverage,
                 completeness_complete=complete, expansion_used=expanded,

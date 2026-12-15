@@ -80,7 +80,8 @@ class BGEReranker:
     def __init__(self, model_id: str = MODEL_ID, revision: str | None = None,
                  max_length: int = MAX_LENGTH, batch_size: int | None = None) -> None:
         torch.manual_seed(0)
-        if torch.cuda.is_available(): torch.cuda.manual_seed_all(0)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(0)
         torch.use_deterministic_algorithms(True)
         self.model_id = model_id
         self.max_length = max_length
