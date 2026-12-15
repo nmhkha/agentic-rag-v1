@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -284,7 +283,7 @@ class CrossReferenceResolver:
             return False
 
         # Phase 1: Add original chunks and their clause siblings
-        for idx, cid in enumerate(retrieved_chunk_ids):
+        for cid in retrieved_chunk_ids:
             if len(expanded) >= max_total_chunks:
                 break
             add_chunk(cid)

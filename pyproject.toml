@@ -7,11 +7,11 @@ name = "legal-rag"
 version = "0.1.0"
 description = "Reproducible Vietnamese legal RAG and Agentic RAG v1 research package"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
     "einops>=0.8,<1",
     "fastapi>=0.115,<1",
-    "numpy==2.5.2",
+    "numpy>=1.26,<3",
     "pydantic>=2.10,<3",
     "python-docx>=1.1,<2",
     "rank-bm25==0.2.2",
@@ -21,7 +21,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["httpx>=0.27,<1", "pytest>=8,<9"]
+dev = [
+    "httpx>=0.27,<1",
+    "pytest>=8,<9",
+    "ruff>=0.6,<1",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -33,4 +37,13 @@ where = ["src"]
 "legal_rag.api" = ["static/*"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E402"]

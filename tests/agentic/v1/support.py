@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from dataclasses import replace
 
 from legal_rag.retrieval.pipeline import Evidence, RetrievalPipeline
 

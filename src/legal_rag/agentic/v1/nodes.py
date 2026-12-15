@@ -10,9 +10,7 @@ from ...generation.evidence import format_evidence
 from ...generation.formatter import parse_model_output
 from ...generation.prompts import build_prompt
 from ...generation.verifier import CitationValidation, validate_citations
-from ...retrieval.pipeline import DEFAULT_TOP_K, RetrievalPipeline
-from ...retrieval.pipeline import Evidence
-from ...llm_client import LLMClient
+from ...retrieval.pipeline import DEFAULT_TOP_K, Evidence, RetrievalPipeline
 from .policies import MAX_SUB_QUERIES
 from .state import CompletenessCheck, CoverageCheck
 

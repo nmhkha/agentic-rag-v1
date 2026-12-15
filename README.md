@@ -1,5 +1,7 @@
 # Vietnamese Legal Agentic RAG
 
+[![CI](https://github.com/nmhkha/agentic-rag-v1/actions/workflows/ci.yml/badge.svg)](https://github.com/nmhkha/agentic-rag-v1/actions/workflows/ci.yml)
+
 An end-to-end, reproducible research and production framework for retrieval and multi-hop reasoning over Vietnamese legal instruments. Specialized for complex regulatory domains, combining deterministic legal routing, domain-specific citation graph expansion, and finite-state multi-turn agentic evidence collection.
 
 ---
@@ -203,6 +205,15 @@ python -m uvicorn legal_rag.api.app:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser to access the interactive web interface.
 
+### 4. Run with Docker
+```bash
+# Build API container image (CPU PyTorch wheels by default)
+docker build -t legal-agentic-rag .
+
+# Run FastAPI service with your .env LLM configuration
+docker run --rm -p 8000:8000 --env-file .env legal-agentic-rag
+```
+
 ---
 
 ## 📖 Research Documentation & Reports
@@ -219,9 +230,11 @@ Detailed technical documentation and empirical findings are available in `docs/`
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & CI
 
 Run package test suites to verify ingestion, parsers, retrievers, and agentic controllers:
 ```bash
-pytest
+ruff check src tests
+pytest -q
 ```
+GitHub Actions (`.github/workflows/ci.yml`) automatically runs `ruff` linting and the offline regression test suite on every push and pull request to `main`.
