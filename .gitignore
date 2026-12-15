@@ -33,6 +33,8 @@ data/versions/corpus-v0.2/
 experiments/indexes/corpus-v0.2/
 
 # Tooling and scratch files
+.vscode/
 .ua/
 repomix-output.xml
+*.zip
 

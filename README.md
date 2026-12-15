@@ -107,9 +107,8 @@ Evaluated multi-turn agentic iterative retrieval across 17 distinct legal instru
 ├── data/
 │   └── versions/corpus-v2.1/       # Default frozen legal corpus v2.1 (Vertical Overlap chunks)
 ├── src/legal_rag/                  # Core importable Python package
-│   ├── agentic/                    # Finite-state Agentic controllers
-│   │   ├── v1/                     # Agentic RAG v1 (Coverage check & sub-queries)
-│   │   └── v2/                     # Agentic RAG v2 architecture (Planner & Ledger)
+│   ├── agentic/                    # Finite-state Agentic controller
+│   │   └── v1/                     # Budget-bounded multi-turn controller (Coverage check & sub-queries)
 │   ├── ingestion/                  # Legal chunking & document parsers
 │   ├── retrieval/                  # Sparse BM25, Dense Jina-v3, BGE Reranker
 │   ├── cross_reference.py          # Deterministic legal citation & clause resolver
@@ -209,6 +208,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser to access 
 ## 📖 Research Documentation & Reports
 
 Detailed technical documentation and empirical findings are available in `docs/`:
+- [Consolidated Benchmark Ledger (Single Source of Truth)](docs/RESULTS.md)
+- [Corpus Version Registry](data/versions/README.md)
 - [Legacy 31 Queries Benchmark Report](docs/evaluation/legacy_31_eval_report.md)
 - [Agentic Multi-Turn Evaluation Report](docs/evaluation/agentic_multiturn_eval_report.md)
 - [Cross-Reference & Citation Resolution Report](docs/evaluation/cross_reference_eval_report.md)

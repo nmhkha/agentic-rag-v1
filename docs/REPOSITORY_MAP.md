@@ -11,7 +11,6 @@ root.
 | Annotation command | `tools/annotation/` | Read/write annotation working data only through explicit paths. |
 | Validation/diagnostic command | `tools/validation/` | Cross-artifact checks belong here; generic validation primitives belong in `src/`. |
 | Experiment-specific analysis | `tools/research/<topic>/` | Preserve scientific provenance and keep it outside production entrypoints. |
-| Obsolete historical utility | `tools/legacy/` | Retain only with an explanation; never import from active code. |
 | Raw legal source | `data/raw/docx/` or `data/raw/pdf/` | Preserve the original source and registry metadata. |
 | Extracted/cleaned text | `data/extracted/` | Deterministic intermediate text artifacts. |
 | Current processed corpus | `data/processed/` | Canonical `articles.jsonl` and `chunks.jsonl`. |
@@ -24,8 +23,4 @@ root.
 | Annotation working data/report | `annotation/<benchmark>/` | Drafts, backups, samples, and human-review reports. |
 | Versioned model prompt | `prompts/` | Treat historical prompts as frozen inputs. |
 | Active regression test | `tests/<package-area>/` | Mirror package boundaries: ingestion, retrieval, generation, agentic/v1, evaluation. |
-| Design or migration documentation | `docs/architecture/` or `docs/refactor/` | Historical reports remain factual and need not be rewritten. |
-
-Phase 5C challenge HOLDOUT material is outside the ordinary migration workflow.
-Do not create, expose, or reorganize plaintext HOLDOUT data without a separately
-reviewed isolation plan.
+| Documentation & benchmark ledger | `docs/` | `RESULTS.md` is the canonical benchmark summary; detailed reports live in `docs/evaluation/`. |
