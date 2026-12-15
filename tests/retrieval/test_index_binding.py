@@ -76,9 +76,12 @@ class IndexBindingTests(unittest.TestCase):
                 )
 
     def test_dense_model_loading_is_local_only(self) -> None:
-        fake = MagicMock()
-        with patch("transformers.AutoModel.from_pretrained", return_value=fake) as loader:
+        fake_model = MagicMock()
+        fake_transformers = MagicMock()
+        fake_transformers.AutoModel.from_pretrained.return_value = fake_model
+        with patch.dict("sys.modules", {"transformers": fake_transformers}):
             load_model(MODEL_ID, DENSE_MODEL_REVISION, "cpu")
+        loader = fake_transformers.AutoModel.from_pretrained
         self.assertTrue(loader.call_args.kwargs["local_files_only"])
 
 

@@ -83,7 +83,10 @@ def extract_docx_text(docx_path: Path) -> tuple[str, int, int]:
     if Document is None:
         return _extract_docx_with_stdlib(docx_path)
 
-    document = Document(docx_path)
+    try:
+        document = Document(docx_path)
+    except KeyError:
+        return _extract_docx_with_stdlib(docx_path)
 
     output_lines: list[str] = []
     paragraph_count = 0

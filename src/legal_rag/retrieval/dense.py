@@ -45,7 +45,10 @@ def read_chunks(path: Path) -> list[dict[str, Any]]:
 
 
 def select_device() -> str:
-    import torch
+    try:
+        import torch
+    except ImportError:
+        return "cpu"
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
