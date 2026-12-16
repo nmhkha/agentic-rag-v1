@@ -1,0 +1,156 @@
+{
+  "corpus_version": "corpus-v2.1",
+  "corpus_chunks": 6122,
+  "eval_set": "eval-sets/generation/generation_eval_v1_verified.json",
+  "query_count": 31,
+  "model": "gemini-3.5-flash-lite",
+  "hardware": "CPU (host without CUDA)",
+  "standard_rag": {
+    "quality": {
+      "benchmark_version": "generation-v2.1-standard",
+      "query_count": 31,
+      "completed_query_count": 31,
+      "judged_query_count": 31,
+      "generation_error_count": 0,
+      "evaluation_error_count": 0,
+      "required_point_count": 102,
+      "supported_point_count": 79,
+      "answer_completeness": {
+        "macro": 0.8096006144393241,
+        "micro": 0.7745098039215687
+      },
+      "citation_completeness": {
+        "macro": 0.8096006144393241,
+        "micro": 0.7745098039215687,
+        "numerator": 79,
+        "denominator": 102
+      },
+      "citation_syntax_validity": {
+        "valid_count": 30,
+        "query_count": 31,
+        "rate": 0.967741935483871
+      },
+      "citation_correctness": {
+        "macro": 0.9935483870967742,
+        "pooled": 0.9896907216494846,
+        "numerator": 96,
+        "denominator": 97,
+        "judged_query_count": 31
+      },
+      "groundedness": {
+        "macro": 0.9870967741935484,
+        "pooled": 0.9795918367346939,
+        "numerator": 96,
+        "denominator": 98,
+        "judged_query_count": 31
+      },
+      "unsupported_claim_rate": {
+        "macro": 0.012903225806451613,
+        "pooled": 0.02040816326530612,
+        "numerator": 2,
+        "denominator": 98,
+        "judged_query_count": 31
+      },
+      "perfect_query_count": 18
+    },
+    "cost_latency": {
+      "mean_total_ms": 33601.4,
+      "p50_total_ms": 32198.2,
+      "p95_total_ms": 44831.7,
+      "mean_retrieval_ms": 26791.3,
+      "mean_llm_ms": 2505.8,
+      "p50_llm_ms": 1682.9,
+      "mean_retrieval_calls": 1,
+      "mean_llm_calls": 1,
+      "mean_context_chunks": 5,
+      "mean_active_total_ms": 29297.1,
+      "p50_active_total_ms": 29807.0
+    }
+  },
+  "agentic_rag_v1": {
+    "quality": {
+      "benchmark_version": "generation-v2.1-agentic-v1",
+      "query_count": 31,
+      "completed_query_count": 31,
+      "judged_query_count": 31,
+      "generation_error_count": 0,
+      "evaluation_error_count": 0,
+      "required_point_count": 102,
+      "supported_point_count": 93,
+      "answer_completeness": {
+        "macro": 0.9112903225806451,
+        "micro": 0.9117647058823529
+      },
+      "citation_completeness": {
+        "macro": 0.9112903225806451,
+        "micro": 0.9117647058823529,
+        "numerator": 93,
+        "denominator": 102
+      },
+      "citation_syntax_validity": {
+        "valid_count": 31,
+        "query_count": 31,
+        "rate": 1.0
+      },
+      "citation_correctness": {
+        "macro": 1.0,
+        "pooled": 1.0,
+        "numerator": 117,
+        "denominator": 117,
+        "judged_query_count": 31
+      },
+      "groundedness": {
+        "macro": 1.0,
+        "pooled": 1.0,
+        "numerator": 117,
+        "denominator": 117,
+        "judged_query_count": 31
+      },
+      "unsupported_claim_rate": {
+        "macro": 0.0,
+        "pooled": 0.0,
+        "numerator": 0,
+        "denominator": 117,
+        "judged_query_count": 31
+      },
+      "perfect_query_count": 24
+    },
+    "cost_latency": {
+      "mean_total_ms": 53633.6,
+      "p50_total_ms": 38737.8,
+      "p95_total_ms": 117419.5,
+      "mean_retrieval_ms": 38499.0,
+      "mean_llm_ms": 6329.0,
+      "p50_llm_ms": 6329.7,
+      "mean_retrieval_calls": 1.226,
+      "mean_llm_calls": 3.258,
+      "mean_context_chunks": 11.35,
+      "mean_active_total_ms": 44828.0,
+      "p50_active_total_ms": 38281.1
+    },
+    "behavior": {
+      "expansion_rate": 0.2258,
+      "structural_expansion_rate": 0.9032,
+      "revision_rate": 0.129,
+      "citation_revision_rate": 0
+    }
+  },
+  "paired_comparison": {
+    "agentic_wins": 9,
+    "agentic_losses": 0,
+    "ties": 22,
+    "improved_query_ids": [
+      "eval004",
+      "eval005a",
+      "eval005b",
+      "eval007",
+      "eval013",
+      "eval022",
+      "eval027",
+      "eval029",
+      "eval030"
+    ],
+    "regressed_query_ids": [],
+    "exact_sign_test_two_sided_p": 0.003906
+  }
+}

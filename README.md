@@ -67,39 +67,36 @@ An end-to-end, reproducible research and production framework for retrieval and 
 
 ## 📊 Empirical Benchmarks
 
-### 1. In-Domain Benchmark: 31 Legacy Queries (Miền Trí Tuệ Nhân Tạo)
-Evaluated across all 6,122 chunks in `corpus-v2.1` (with Vertical Overlap & re-encoded dense vectors) via `eval-sets/retrieval/retrieval_eval.jsonl`:
+All benchmark sets below are **self-annotated** against normative Vietnamese legal articles. Full provenance, corpus mappings, and source JSON paths are maintained in [`docs/RESULTS.md`](docs/RESULTS.md).
 
-| Pipeline Configuration | Chunk Recall@5 | Chunk Recall@10 | Chunk Recall@20 | Chunk Hit Rate | Article Hit Rate | Context Size |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BM25 Baseline** | 65.8% *(+21.1%)* | 75.8% | 81.4% | 87.1% | 96.8% | 5–20 chunks |
-| **Dense Baseline (Jina-v3)** | 65.8% *(+17.0%)* | 75.9% | 83.4% | 80.6% | 90.3% | 5–20 chunks |
-| **Reranker Baseline (BGE)** | 80.9% *(+19.6%)* | 88.7% | 89.8% | 96.8% | 96.8% | 5–20 chunks |
-| **Reranker + Clause Expansion** | 89.4% *(+9.6%)* | 90.9% | 90.9% | 96.8% | 100.0% | ~8.35 chunks |
-| **Reranker + Combined (Clause + CrossRef)** | **92.7%** *(+8.6%)* | **94.1%** | **94.1%** | **100.0%** | **100.0%** | **~11.35 chunks** |
+### 1. End-to-End Generation on Production `corpus-v2.1` (31 Queries / 102 Required Points)
+Apples-to-apples comparison on the active 6,122-chunk index (`gemini-3.5-flash-lite`; scored via rule-based `[E#]` ID verifier + structured LLM-as-judge; `scripts/eval_generation_v21.py`):
 
-*So với `corpus-v0.2`, Vertical Overlap giúp nâng Recall@5 của Reranker từ 61.3% lên 80.9% và cấu hình Combined đạt độ phủ 100% tuyệt đối (31/31 câu).*
+| Metric | Standard RAG (Top-5) | Shipped Agentic RAG | Delta / Trade-off |
+| :--- | :---: | :---: | :--- |
+| **Required Points Covered (micro)** | 79 / 102 (77.5%) | **93 / 102 (91.2%)** | **+14 pts (+13.7 pp)** |
+| **Citation Completeness (macro)** | 81.0% | **91.1%** | **+10.2 pp** *(9 wins / 0 regressions, $p=0.0039$)* |
+| **Rule-Based Citation Validity** | 30 / 31 (96.8%) | **31 / 31 (100.0%)** | Zero malformed or unknown `[E#]` IDs |
+| **Groundedness (LLM-judge, pooled)** | 98.0% (96 / 98) | **100.0% (117 / 117)** | Zero unsupported claims |
+| **Avg Context / LLM Calls / Active LLM Time** | 5.0 chunks · 1.00 call · **2.51s** | 11.4 chunks · 3.26 calls · **6.33s** | Intentional cost–quality trade-off (+3.82s LLM time) |
 
-### 2. Cross-Corpus Benchmark: 40 Queries (17 Văn Bản Quy Phạm)
-Đối chiếu trực tiếp trên toàn bộ 40 câu hỏi chuẩn (`corpus-v0.2` vs `corpus-v2.1`):
+### 2. Incremental Retrieval Ablation (31 In-Domain Queries, 6,122-Chunk Index)
+Linear step-by-step ablation from single-retriever baseline to Vertical Overlap and structural expansion:
 
-| Pipeline Configuration | Chunk Recall@5 | Chunk Hit Rate@5 | MRR@10 | Article Hit Rate@5 |
-| :--- | :---: | :---: | :---: | :---: |
-| **BM25 Sparse** | 24.7% → **30.5%** *(+5.8%)* | 37.5% → **45.0%** *(+7.5%)* | 0.2986 → **0.3275** | 52.5% → **55.0%** |
-| **Dense Semantic (Jina-v3)** | 26.2% → **28.9%** *(+2.8%)* | 40.0% → **40.0%** | 0.3806 → 0.3158 | 52.5% → **52.5%** |
-| **Rerank Baseline Top-5 (BGE)** | 30.7% → **36.6%** *(+5.9%)* | 45.0% → **50.0%** *(+5.0%)* | 0.3550 → **0.3975** | 55.0% → **55.0%** |
-
-### 3. Agentic Multi-Turn Progression: 30 New Queries (17 Văn Bản Quy Phạm)
-Evaluated multi-turn agentic iterative retrieval across 17 distinct legal instruments:
-
-| Vòng Tìm Kiếm (Turn / Stage) | Chunk Recall | Relative Gain | Chunk Hit Rate | Article Hit Rate | Avg Chunks |
+| Step / Configuration | Corpus | Chunk Recall | Chunk Hit Rate | Article Hit Rate | Avg Chunks |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Turn 1 (Single-Pass Top-5)** | **22.8%** | *Baseline* | 30.0% | 43.3% | 5.0 |
-| **Turn 2 (Agentic Hop 1 - Gap Filling)** | **33.9%** | **+48.7%** | **40.0%** | **46.7%** | 6.8 |
-| **Turn 3 (Agentic Hop 2 - Deep Loop)** | **35.6%** | **+56.1%** | **40.0%** | **46.7%** | 8.0 |
-| **Turn 3 + Deterministic Exp (Combined)** | **37.2%** | **+63.2%** | **40.0%** | **46.7%** | 16.1 |
+| 1. **BM25 Top-5** | `corpus-v0.2` | 44.7% | 67.7% | 93.5% | 5.0 |
+| 2. **Dense Top-5 (`jina-embeddings-v3`)** | `corpus-v0.2` | 48.8% | 71.0% | 90.3% | 5.0 |
+| 3. **Candidate Union + BGE Reranker Top-5** | `corpus-v0.2` | 61.3% | 93.5% | 96.8% | 5.0 |
+| 4. **+ Vertical Overlap (parent header injection)** | `corpus-v2.1` | **80.9%** | 96.8% | 96.8% | 5.0 |
+| 5. **+ Sibling Clause Expansion** | `corpus-v2.1` | 89.4% | 96.8% | 96.8% | 8.4 |
+| 6. **+ Sibling Clause & Cross-Reference Expansion** | `corpus-v2.1` | **92.7%** | **100.0%** | **100.0%** | 11.4 |
 
-*Detailed reports, empirical logs, and qualitative case studies are documented in [`docs/evaluation/`](docs/evaluation/).*
+### 3. Cross-Corpus Generalization (40 Queries Across All 17 Laws)
+- **Single-pass Top-5 (`corpus-v0.2` → `corpus-v2.1`):** BM25 `24.7% → 30.5%`, Dense `26.2% → 28.9%`, BGE Reranker `30.7% → 36.6%` Recall@5 (`50.0%` Hit@5, `0.3975` MRR@10).
+- **Multi-turn Agentic Loop (30 new cross-corpus queries on `corpus-v0.2`):** Chunk recall improves from **22.8%** (Turn 1, 5.0 chunks) → **33.9%** (Turn 2, 6.8 chunks) → **35.6%** (Turn 3, 8.0 chunks) → **37.2%** (+ structural expansions, 16.1 chunks).
+
+*Full benchmark ledger: [`docs/RESULTS.md`](docs/RESULTS.md) · Detailed per-study reports: [`docs/evaluation/`](docs/evaluation/).*
 
 ---
 
@@ -124,6 +121,7 @@ Evaluated multi-turn agentic iterative retrieval across 17 distinct legal instru
 │   ├── eval_legacy_31.py           # Evaluation on 31 legacy benchmark queries
 │   ├── run_eval_baseline_40.py     # Evaluation on 40 cross-corpus baseline queries
 │   ├── eval_agentic_multiturn_v1_30.py # Multi-turn agentic evaluation runner
+│   ├── eval_generation_v21.py      # End-to-end Standard vs Agentic generation eval on corpus-v2.1
 │   ├── eval_cross_reference_expansion.py # Citation expansion evaluation
 │   ├── eval_clause_expansion.py    # Clause sibling expansion evaluation
 │   └── build_corpus_v21.py         # Vertical Overlap corpus generator & indexer
